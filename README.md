@@ -11,6 +11,12 @@ A mod for Phantasy Star IV: The End of the Millennium on the Mega Drive / Genesi
 
 Video: https://youtu.be/4h_qupE511w
 
+![The party attacks and the camera moves in, in the 400-pixel picture](imagens/batalha.png)
+
+![The battle menu: one button per command, with cost and description](imagens/menu-batalha.png)
+
+![Piata in widescreen](imagens/cidade.png)
+
 The file holds only the changes, about 1.4 MB. To play, you need your own Phantasy Star IV ROM.
 
 - [What the mod changes](#what-the-mod-changes)

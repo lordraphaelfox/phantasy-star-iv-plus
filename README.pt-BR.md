@@ -11,6 +11,12 @@ Mod de Phantasy Star IV: The End of the Millennium, do Mega Drive. Menus de bata
 
 Vídeo: https://youtu.be/4h_qupE511w
 
+![O grupo ataca e a câmera fecha, na tela de 400 pixels](imagens/batalha.png)
+
+![O menu da batalha: um botão por comando, com custo e descrição](imagens/menu-batalha.png)
+
+![Piata em widescreen](imagens/cidade.png)
+
 O arquivo tem só as mudanças, cerca de 1,4 MB. Para jogar você precisa da sua própria ROM de Phantasy Star IV.
 
 - [O que muda](#o-que-muda)
