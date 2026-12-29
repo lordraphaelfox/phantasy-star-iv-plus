@@ -1,0 +1,10 @@
+# so o que e do mod entra no git: nada de ROM, save ou savestate
+*.bin
+*.gen
+*.md.gz
+*.smd
+*.srm
+*.state
+__pycache__/
+!source/plus/*.bin
+!source/plus/steve/*.bin
