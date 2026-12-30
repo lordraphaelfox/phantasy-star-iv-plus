@@ -239,6 +239,7 @@ PlusZoom_Critico:
 PlusZoom_VInt:
 	jsr	(St_Entrega).l
 	jsr	(CheckDMAQueue).l
+	jsr	(Cx_Entrega).l
 	cmpi.w	#$14, (Game_Mode_Index).w
 	beq.s	.fim
 	clr.b	(Zm_Estado).l		; fora da batalha: zera (a tela de título deixa lixo nesta RAM)

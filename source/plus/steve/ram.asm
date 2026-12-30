@@ -163,6 +163,13 @@ Vv_Passo	= Vv_RAM+$2E		; word: 1, ou 2 com a rodada acelerada
 Vv_Final	= Vv_RAM+$30		; byte: cenário: 0 comum, 1 Zio, 2 mar, 3 túnel, 4 máquinas, 5 pedras
 Vv_ArteNova	= Vv_RAM+$34		; long: arte pedida por DMA para a casa de quem age
 Vv_Arte		= Vv_RAM+$38		; long: a da última imagem dele, na ROM
+Cx_Her		= $8E0000		; 5 words: coluna de cada herói com caixa por cima (-1 = nenhuma) (caixas.asm)
+Cx_XorM		= $8E0100		; 5 x $48: por célula da casa de cada um, os atributos ($E000) que o jogo trocou (piscando)
+Cx_Soma		= $8E0010		; 2 longs: assinatura do que a última conta viu
+Cx_Vale		= $8E0018		; byte: a assinatura vale
+Cx_Pend		= $8E0019		; byte: o plano foi enviado e a lista ainda não
+Cx_N		= $8E0600		; word: entradas de Cx_Lista
+Cx_Lista	= $8E0800		; até 768 x (posição.w, célula.w)
 ; Vv_RAM+$3C, $3D: rascunho de Vv_MedeParados
 Vv_Emi		= Vv_RAM+$40		; Vv_EmiN x 12: idade.w, dura.w, x.w, y.w, molde.b, semente.b, câmera.b, elemento.b
 Vv_EmiN		= 16

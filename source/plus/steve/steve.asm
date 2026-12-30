@@ -248,5 +248,7 @@ St_Cmd:
 	include	"plus/steve/som.asm"
 	include	"plus/steve/cartas.asm"
 	include	"plus/steve/menu.asm"
+	include	"plus/steve/veiculo.asm"
 	include	"plus/steve/planeta.asm"
 	include	"plus/steve/vibra.asm"
+	include	"plus/steve/caixas.asm"

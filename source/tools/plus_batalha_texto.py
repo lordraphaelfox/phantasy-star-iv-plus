@@ -45,6 +45,7 @@ EF[0x16]=("Full recovery","Recupera tudo")
 ini=len(T); chaves=sorted(EF)
 T += [("Efeito%X"%k,*EF[k]) for k in chaves]
 T += [("LB","LB","LB"),("RB","RB","RB")]
+T += [("SP","SP","SP"),("DeDano","damage","de dano")]
 TR={"/":1,"`":2,"^":3,"~":4,"_":5}
 def cod(c):
     if "A"<=c<="Z": return ord(c)-64

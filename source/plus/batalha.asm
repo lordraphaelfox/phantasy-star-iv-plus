@@ -986,6 +986,11 @@ PB_EstAbre:
 
 ; Moldura e células da janela no plano A
 PB_Janela:
+	jsr	(Mv_Ativo).l			; as telas do painel ficam no lugar dela
+	beq.s	.desenha
+	clr.b	(PB_Mapear).l
+	rts
+.desenha:
 	lea	(PB_BUF).l, a0
 	moveq	#PB_LARG+2, d1
 	moveq	#7, d2
@@ -1002,6 +1007,11 @@ PB_Janela:
 
 ; Células das linhas que já têm a arte na VRAM (a janela abre vazia, sem mostrar tiles velhos)
 PB_Mapeia:
+	jsr	(Mv_Ativo).l
+	beq.s	.desenha
+	clr.b	(PB_Mapear).l
+	rts
+.desenha:
 	lea	(PB_JANPOS+$82).l, a1
 	tst.w	(Vehicle_Index).w
 	beq.s	.ape
@@ -1210,6 +1220,10 @@ PB_TrocaAlvo:
 ; ---------------------------------------------------------------- painel
 PB_EstPainel:
 	bsr.s	PB_TrocaAlvo
+	jsr	(Mv_Ativo).l			; veículo com as telas do painel: um botão por ação
+	beq.s	.janela
+	jmp	(Mv_Entrada).l
+.janela:
 	btst	#ButtonCancel, d5
 	bne.w	PB_Volta
 	btst	#ButtonCamp, d5

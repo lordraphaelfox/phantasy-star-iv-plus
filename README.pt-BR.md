@@ -2,7 +2,7 @@
 
 [English](README.md) | **Português**
 
-Mod de Phantasy Star IV: The End of the Millennium, do Mega Drive. Menus de batalha novos, câmera que chega perto em cada ataque, imagem de 400 pixels, luz e clima, música remasterizada, gritos de batalha, vários espaços de save e o jogo em inglês ou português do Brasil. Versão 0.14.1 beta.
+Mod de Phantasy Star IV: The End of the Millennium, do Mega Drive. Menus de batalha novos, câmera que chega perto em cada ataque, imagem de 400 pixels, luz e clima, música remasterizada, gritos de batalha, vários espaços de save e o jogo em inglês ou português do Brasil. Versão 0.15.1 beta.
 
 > [!IMPORTANT]
 > **Este mod só roda no núcleo [Genesis Plus GX Steve](https://github.com/lordraphaelfox/genesis-plus-gx-steve), do RetroArch, com CPU Speed em 500%.** Em qualquer outro núcleo aparece uma tela de aviso. O passo a passo está em [Como instalar](#como-instalar).
@@ -35,6 +35,8 @@ O arquivo tem só as mudanças, cerca de 1,4 MB. Para jogar você precisa da sua
 - **A lista diz o que você está escolhendo:** custo, descrição e se o inimigo é fraco, resiste ou é imune.
 - **Combos numa lista.** Só aparecem os que dá para fazer agora. Um toque dá as ordens e os participantes agem em sequência, então o combo sai.
 - **Strike Zoom e câmera viva.** Ela chega perto em cada ataque e especial, e olha por cima do ombro de quem atira ou lança técnica num inimigo. Batalha de veículo também tem zoom.
+- **Caixas de dano e de mensagem ficam acima das cabeças do grupo** e não cobrem mais os personagens.
+- **Batalha de veículo com painel próprio.** Cada um dos três veículos tem o seu: um botão por ação à direita e, à esquerda, uma tela com a arma, o alcance, o poder e as mensagens do jogo.
 - **Quem ataca vai até o alvo e volta**, com faíscas no golpe e lascas na cor do inimigo.
 - **Segurar o botão de defender** acelera a rodada.
 - **Na derrota**, dá para tentar a mesma luta de novo ou voltar ao último save.
@@ -55,7 +57,7 @@ Seis páginas. Entre elas:
 - Inglês ou português. Na primeira vez, uma tela com bandeiras pergunta.
 - Controle: Xbox (padrão), MD3 (os menus originais da batalha) ou MD6.
 - Experiência e mesetas em 1x, 2x ou 4x. Batalhas no caminho normais, pela metade ou nenhuma.
-- Itens que também devolvem TP (desligado de fábrica) e TP que volta enquanto você anda (desligado, 1%, 2% ou 5%, **2% de fábrica**).
+- Itens que também devolvem TP (desligado de fábrica) e TP que volta enquanto você anda (desligado, 1%, 2% ou 5%, **1% de fábrica**).
 - Velocidade do texto, da batalha e ordem dos botões, guardadas em cada save.
 - Strike Zoom, efeitos visuais, cores, clarões, clima e luz, cenário vivo, mergulho no planeta, vibração.
 - Chip de som, gritos de batalha e sons do lugar.
@@ -95,7 +97,7 @@ Seis páginas. Entre elas:
 | | |
 |---|---|
 | ROM necessária | `Phantasy Star IV (USA)` (No-Intro), 3.145.728 bytes, CRC32 `FE236442` |
-| Resultado | 6.422.528 bytes, CRC32 `C6ED6139` |
+| Resultado | 6.750.208 bytes, CRC32 `EB41F737` |
 
 Aplique o `phantasy-star-iv-plus.bps` na ROM americana original com o [Flips](https://github.com/Sir-Walrus/Flips) ou o [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/). Não aplique por cima de outra tradução ou hack. Dê ao resultado o nome `Phantasy Star IV Plus.bin`.
 

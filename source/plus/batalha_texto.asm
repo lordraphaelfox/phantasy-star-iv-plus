@@ -101,6 +101,8 @@ PB_T_Efeito27 = 97
 PB_T_Efeito2B = 98
 PB_T_LB = 99
 PB_T_RB = 100
+PB_T_SP = 101
+PB_T_DeDano = 102
 
 PB_Textos:
 	dc.l	PB_TxE0, PB_TxP0
@@ -204,6 +206,8 @@ PB_Textos:
 	dc.l	PB_TxE98, PB_TxP98
 	dc.l	PB_TxE99, PB_TxP99
 	dc.l	PB_TxE100, PB_TxP100
+	dc.l	PB_TxE101, PB_TxP101
+	dc.l	PB_TxE102, PB_TxP102
 PB_TxE0:	dc.b	$FF	; 
 PB_TxP0:	dc.b	$FF	; 
 PB_TxE1:	dc.b	$01, $FF	; A
@@ -406,6 +410,10 @@ PB_TxE99:	dc.b	$0C, $02, $FF	; LB
 PB_TxP99:	dc.b	$0C, $02, $FF	; LB
 PB_TxE100:	dc.b	$12, $02, $FF	; RB
 PB_TxP100:	dc.b	$12, $02, $FF	; RB
+PB_TxE101:	dc.b	$13, $10, $FF	; SP
+PB_TxP101:	dc.b	$13, $10, $FF	; SP
+PB_TxE102:	dc.b	$3C, $39, $45, $39, $3F, $3D, $FF	; damage
+PB_TxP102:	dc.b	$3C, $3D, $00, $3C, $39, $46, $47, $FF	; de dano
 	even
 ; número do texto por código de efeito ($00-$2B)
 PB_EfeitoTexto:

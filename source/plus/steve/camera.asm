@@ -1065,13 +1065,15 @@ St_Batalha:
 	bne.s	.cheia
 	bsr.w	Mn_Ativo
 	bne.s	.cheia
+	jsr	(Mv_Ativo).l			; as telas do painel do veículo também são do núcleo
+	bne.s	.cheia
 	StCmd	StC_Vdp				; efeitos desligados e sem zoom
 	bra.w	.transicao
 .cheia:
 	moveq	#0, d0
 	bsr.w	St_Viva
-	StCmd	StC_Janelas			; marca as janelas, para a cena se mexer sem elas
-	move.b	#1, -32+1(a3)
+	moveq	#1, d0				; marca as janelas, para a cena se mexer sem elas
+	jsr	(Mv_Janelas).l
 	; fundo, com a câmera viva
 	StCmd	StC_Camada
 	move.b	#4, -32+1(a3)
@@ -1154,6 +1156,11 @@ St_Batalha:
 	move.b	d0, -32+15(a3)
 	move.b	d0, -32+19(a3)
 .janelas:
+	jsr	(Mv_Ativo).l
+	beq.s	.ape
+	jsr	(St_Veiculo).l
+	bra.s	.transicao
+.ape:
 	bsr.w	Mn_Ativo
 	beq.s	.todas
 	StCmd	StC_RecMenu
@@ -1163,7 +1170,8 @@ St_Batalha:
 	bra.s	.transicao
 .todas:
 	bsr.w	St_Menu				; só esquece o que mostrava
-	StCmd	StC_Janelas
+	moveq	#0, d0
+	jsr	(Mv_Janelas).l
 .transicao:
 	bsr.w	St_Cartas
 	cmpi.b	#3, (St_Tr).l
@@ -1188,8 +1196,9 @@ St_PoePlanoA:
 	StCmd	StC_Camada
 	move.w	d4, -32+4(a3)
 	move.w	#St_CAIXA, -32+6(a3)
-	move.b	#119, -32+29(a3)
+	move.b	#71, -32+29(a3)			; linhas 9-14: caixas que Cx_Plano subiu de cima do grupo; vão com ele (.solta)
 	bsr.w	St_PoeCamera
+	move.w	d4, -(sp)
 	StCmd	StC_Camada
 	move.w	d4, -32+4(a3)
 	move.w	#St_CAIXA, -32+6(a3)
@@ -1335,22 +1344,20 @@ St_PoePlanoA:
 	cmpa.l	(sp)+, a3
 	beq.s	.outro
 	bsr.w	St_CaixaIgual
-	moveq	#4, d0				; com a caixa de dano, as costas dele vêm das guardadas (Vv_Quadro): do plano A só a caixa
-	sub.w	d7, d0
-	lsl.w	#6, d0
-	lea	(Obj_Fighters).l, a0
-	adda.w	d0, a0
-	bsr.w	St_TemCaixa
-	bne.s	.outro
-	cmpi.w	#St_CAIXA, -32+6(a3)
-	bne.s	.outro
-	clr.w	-64+8(a3)			; nenhum tile
 .outro:
 	addq.l	#8, a4
 	addq.l	#2, a2
 	dbf	d7, .heroi
 .solta:
 	StCmd	StC_RecTudo
+	move.w	(sp)+, d4
+	StCmd	StC_Camada			; as caixas de texto do jogo, acima das cabeças, com a câmera do grupo
+	move.w	d4, -32+4(a3)
+	move.w	#St_CAIXA, -32+6(a3)
+	move.b	#72, -32+28(a3)
+	move.b	#119, -32+29(a3)
+	lea	(St_CamP).l, a1
+	bsr.w	St_PoeCamera
 .fim:
 	rts
 St_FatiaGrupo:	; d4 = máscara, d1 a d3 = colunas da cena, d0 = deslocamento

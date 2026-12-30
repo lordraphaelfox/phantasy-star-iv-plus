@@ -49,22 +49,7 @@ Vv_Quadro:
 	bcs.s	.nolugar
 	or.b	d6, (Vv_Ausente).l
 .nolugar:
-	; a caixa de dano sobe para cima da cabeça (St_CaixaIgual) e deixa um buraco nas costas, que o jogo apagou para escrevê-la: quem a tem
-	; sai das costas guardadas também, em qualquer caminho
-	bsr.w	St_SoQuem
-	bne.s	.cxfim
-	lea	(Obj_Fighters).l, a0
-	moveq	#0, d1
-.cx:
-	bsr.w	St_TemCaixa
-	bne.s	.semcx
-	bset	d1, (Vv_Ausente).l
-.semcx:
-	lea	$40(a0), a0
-	addq.w	#1, d1
-	cmpi.w	#5, d1
-	bne.s	.cx
-.cxfim:
+	; caixas do jogo: Cx_Plano (caixas.asm) sobe a caixa e repõe as costas no envio do plano; quem está em casa segue parado
 	; quem age e tem imagem nos sprites
 	move.w	(Current_Actor_Index).l, d4
 	subq.w	#1, d4
@@ -443,19 +428,43 @@ Vv_MedeParados:
 	bset	d7, (Vv_RAM+$3C).l
 	bra.s	.outra
 .diferente:
-	moveq	#5, d5				; vazia?
-.linv:
-	rept	3
-	tst.l	(a2)+
-	bne.s	.outra
-	endm
+	bsr.w	Vv_Celulas			; em casa, só com caixa de texto do jogo por cima? O envio do plano repõe as costas (Cx_Plano): segue parada
+	movea.l	a1, a2
+	moveq	#5, d5
+.linc:
+	moveq	#5, d1
+.celc:
+	move.w	(a1)+, d0
+	cmp.w	(a0)+, d0
+	beq.s	.celok
+	andi.w	#$7FF, d0
+	cmpi.w	#St_CAIXA, d0
+	bcs.s	.vaz
+.celok:
+	dbf	d1, .celc
+	lea	$74(a1), a1
+	dbf	d5, .linc
+	bset	d7, (Vv_RAM+$3C).l
+	bra.s	.outra
+.vaz:
+	moveq	#5, d5				; vazia? Caixa de texto do jogo por cima da casa vazia não conta: com "Ataque caiu!" aberta em cima
+.linv:						; da casa de quem conjurava, ele não era nem "em casa" nem "ausente" e sumia da tela (até a v0.15)
+	moveq	#5, d1
+.celv:
+	move.w	(a2)+, d0
+	beq.s	.vok
+	andi.w	#$7FF, d0
+	cmpi.w	#St_CAIXA, d0
+	bcs.s	.outra
+.vok:
+	dbf	d1, .celv
 	lea	$74(a2), a2
 	dbf	d5, .linv
 	bset	d7, (Vv_RAM+$3D).l
 .outra:
 	addq.w	#1, d7
 	cmpi.w	#5, d7
-	bne.s	.casa
+	bne.w	.casa
 	move.b	(Vv_RAM+$3C).l, (Vv_Parados).l
 	move.b	(Vv_RAM+$3D).l, d6	; vazias
 	clr.w	(Vv_RAM+$3C).l
