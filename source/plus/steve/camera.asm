@@ -88,6 +88,11 @@ St_Acao:
 .comando:
 	tst.w	(Battle_Routine).l
 	bne.w	.nada
+	tst.w	(Vehicle_Index).w		; veículo: acabada a luta (vitória, resultados, saída) a ordem velha continua na RAM e prendia o zoom; o texto
+	beq.s	.luta				; da tela esquerda do painel saía da imagem (v0.16.2)
+	tst.w	(Battle_Routine_2).l
+	bne.w	.nada
+.luta:
 	move.w	(Current_Actor_Index).l, d4
 	beq.w	.nada
 	cmpi.w	#9, d4

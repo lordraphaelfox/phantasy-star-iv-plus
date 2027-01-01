@@ -75,9 +75,12 @@ CL = (240, 236, 220)
 # ordem: A B C X Y Z START direcional MODE do Mega Drive; no Xbox, o que o .rmp põe em cada um
 MD = [(n, CL) for n in ("A", "B", "C", "X", "Y", "Z", "START", "+", "MODE")]
 XB = [("X", (96, 160, 255)), ("B", (255, 96, 80)), ("A", (120, 220, 96)), ("Y", (255, 208, 64)), ("LB", CL), ("RB", CL), ("LT", CL), ("+", CL), ("RT", CL)]
-def losango(cor):
-    im = Image.new("RGBA", (21 * K, 17 * K)); d = ImageDraw.Draw(im); p = [(10.5 * K, .5 * K), (20.5 * K, 8.5 * K), (10.5 * K, 16.5 * K), (.5 * K, 8.5 * K)]
-    d.polygon(p, fill=cor + (255,)); d.line(p + p[:1], fill=tuple(min(255, c + 90) for c in cor) + (255,), width=K); return im.convert("RGBa").resize((21, 17), Image.BOX).convert("RGBA")
+LW = 25                                                       # a folha; os losangos encostam à direita, o de usos é mais largo ("x12")
+def losango(cor, larg, claro=90):
+    im = Image.new("RGBA", (LW * K, 17 * K)); d = ImageDraw.Draw(im); e = LW - larg; m = e + larg / 2; p = [(m * K, .5 * K), ((LW - .5) * K, 8.5 * K), (m * K, 16.5 * K), ((e + .5) * K, 8.5 * K)]
+    d.polygon(p, fill=cor + (255,)); d.line(p + p[:1], fill=tuple(min(255, c + claro) for c in cor) + (255,), width=K); return im.convert("RGBa").resize((LW, 17), Image.BOX).convert("RGBA")
+# TP, TP que não dá, usos ("xN"), sem usos
+LOSANGOS = [((36, 84, 176), 21, 90), ((44, 50, 64), 21, 46), ((176, 44, 40), 25, 90), ((66, 44, 42), 25, 46)]
 def main():
     G = [letra(c) for c in glifos]; partes = [("Fonte", si(GW, GH, [g for g, _ in G], paleta(CORES["Branco"])))]
     partes += [("Pal" + n, b"".join(struct.pack(">I", c) for c in paleta(v))) for n, v in CORES.items()]
@@ -85,7 +88,7 @@ def main():
     # retas, com a borda firme do lado do personagem: metade para a direita, metade espelhada para a esquerda
     p, g = [reta(92, 14, s) for s in (3, 8, 21, 34)], [reta(124, 14, s) for s in (5, 6)]
     folhas = {"Placa": p + vira(p), "PlacaG": g + vira(g), "Faixa": [reta(130, 12, s) for s in (1, 2, 40)] + [reta(130, 12, 4, dourado=True)], "Cartao": vira([reta(156, 48, 77, dourado=True)]),
-              "Botao": [botao(*b, 0) for b in MD] + [botao(*b, 1) for b in XB], "Losango": [losango((36, 84, 176)), losango((176, 44, 40))]}
+              "Botao": [botao(*b, 0) for b in MD] + [botao(*b, 1) for b in XB], "Losango": [losango(*q) for q in LOSANGOS]}
     partes += [(n, si(*q[0].size, [argb(i) for i in q])) for n, q in folhas.items()]
     base = 0x400000 + sum((REC / f).stat().st_size for f in ("recursos.bin", "cartas.bin")); tudo = b""; asm = "; Gerado por tools/plus_menu.py: endereços em recursos/menu.bin\n"
     for n, b in partes: asm += f"Mn_{n}	= ${base + len(tudo):X}\n"; tudo += b + bytes(-len(b) % 16)

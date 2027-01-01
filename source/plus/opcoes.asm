@@ -8,7 +8,7 @@
 Opc_Autor:
 	dc.b	"SteveMauCarater", $FF
 Opc_Versao:				; única constante de versão do mod
-	dc.b	"v0.16.1", $FF
+	dc.b	"v0.16.2", $FF
 	charset
 	even
 

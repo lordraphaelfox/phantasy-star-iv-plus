@@ -849,7 +849,7 @@ Mn_Item:
 	bsr.w	Mn_Corrido
 	bra.w	.fim
 
-; Losango com o custo em TP, os usos que restam ou quantos há. d0 = pode, d2 = casa do item, d3, d4 = ação, a4 = atributos
+; Losango azul com o custo em TP (ou quantos itens há); vermelho com xN, os usos que restam da habilidade; apagado = não dá. d0 = pode, d2 = casa do item, d3, d4 = ação, a4 = atributos
 Mn_Custo:
 	movem.l	d2-d4/d7/a4, -(sp)
 	movea.l	a4, a2
@@ -867,7 +867,8 @@ Mn_Custo:
 	beq.s	.itens
 	jsr	(PB_Usos).l
 	andi.w	#$FF, d0
-	bra.s	.poe
+	moveq	#2, d4				; habilidade: o losango vermelho
+	bra.s	.losango
 .itens:
 	tst.b	d2
 	bne.s	.conta
@@ -877,18 +878,22 @@ Mn_Custo:
 	jsr	(PB_ItemSobra).l
 	move.w	d2, d0
 .poe:
+	moveq	#0, d4
+.losango:
 	move.w	d0, -(sp)
 	move.w	(Mn_Linha).l, d2
 	subq.w	#8, d2
-	move.w	#Mn_XD+104, d1
+	move.w	#Mn_XD+100, d1
 	sub.w	(Mn_Desl).l, d1
-	moveq	#0, d3
+	move.w	d4, d3
 	tst.b	d7
-	bne.s	.azul
-	moveq	#1, d3
-.azul:
+	bne.s	.pode
+	addq.w	#1, d3
+.pode:
+	move.w	d4, -(sp)
 	move.l	#Mn_Losango, d0
 	bsr.w	Mn_Imagem
+	move.w	(sp)+, d4
 	move.w	(sp)+, d0
 	lea	.equip(pc), a2
 	tst.w	d0
@@ -896,10 +901,14 @@ Mn_Custo:
 	lea	(Mn_Num+15).l, a2
 	st	(a2)
 	bsr.w	St_PoeNum
+	tst.w	d4
+	beq.s	.texto
+	move.b	#80, -(a2)			; x
 .texto:
 	bsr.w	Mn_Mede
 	lsr.w	#1, d0
 	move.w	#Mn_XD+115, d1
+	sub.w	d4, d1				; o de usos é mais largo para a esquerda
 	sub.w	(Mn_Desl).l, d1
 	sub.w	d0, d1
 	moveq	#-9, d2

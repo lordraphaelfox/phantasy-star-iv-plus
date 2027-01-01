@@ -2,7 +2,7 @@
 
 [English](README.md) | **Português**
 
-Mod de Phantasy Star IV: The End of the Millennium, do Mega Drive. Menus de batalha novos, câmera que chega perto em cada ataque, imagem de 400 pixels, luz e clima, música remasterizada, gritos de batalha, vários espaços de save e o jogo em inglês ou português do Brasil. Versão 0.16.1 beta.
+Mod de Phantasy Star IV: The End of the Millennium, do Mega Drive. Menus de batalha novos, câmera que chega perto em cada ataque, imagem de 400 pixels, luz e clima, música remasterizada, gritos de batalha, vários espaços de save e o jogo em inglês ou português do Brasil. Versão 0.16.2 beta.
 
 > [!IMPORTANT]
 > **Este mod só roda no núcleo [Genesis Plus GX Steve](https://github.com/lordraphaelfox/genesis-plus-gx-steve), do RetroArch, com CPU Speed em 500%.** Em qualquer outro núcleo aparece uma tela de aviso. Desde a 0.16 ele pede a **v0.10 ou mais nova** desse núcleo: se você instalou o seu antes de janeiro de 2027, atualize. O passo a passo está em [Como instalar](#como-instalar).
@@ -101,7 +101,7 @@ Seis páginas. Entre elas:
 | | |
 |---|---|
 | ROM necessária | `Phantasy Star IV (USA)` (No-Intro), 3.145.728 bytes, CRC32 `FE236442` |
-| Resultado | 6.881.280 bytes, CRC32 `C1F5E04E` |
+| Resultado | 6.881.280 bytes, CRC32 `98B8D381` |
 
 Aplique o `phantasy-star-iv-plus.bps` na ROM americana original com o [Flips](https://github.com/Sir-Walrus/Flips) ou o [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/). Não aplique por cima de outra tradução ou hack. Dê ao resultado o nome `Phantasy Star IV Plus.bin`.
 
