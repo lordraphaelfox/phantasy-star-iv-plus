@@ -138,8 +138,8 @@ St_Entrega:
 	move.w	(St_N).l, (SV_N).l
 	move.w	d0, (SV_ENTREGA).l
 	moveq	#1, d0
-	tst.b	(St_Desliga).l
-	beq.s	.liga
+	cmpi.b	#1, (St_Desliga).l		; 2 = lista ligada, sem as caixas novas da batalha (testes)
+	bne.s	.liga
 	moveq	#0, d0
 .liga:
 	move.w	d0, (SV_CTRL).l
@@ -251,4 +251,5 @@ St_Cmd:
 	include	"plus/steve/veiculo.asm"
 	include	"plus/steve/planeta.asm"
 	include	"plus/steve/vibra.asm"
+	include	"plus/steve/caixas_end.asm"
 	include	"plus/steve/caixas.asm"

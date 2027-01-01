@@ -838,6 +838,8 @@ PB_Etiquetas:
 	bsr.w	PB_Classe
 	lea	(PB_Prop).l, a0
 	move.b	d0, (a0,d7.w)
+	tst.b	(PB_Modo).l		; v0.16: na interface nova a etiqueta não vai ao plano (o estado aparece no cartão do inimigo, Cx_Inimigo);
+	beq.s	.p				; com os menus originais (3 botões) ela fica, como na v0.15
 	tst.b	(Opc_Eficacia).l
 	beq.s	.p
 	tst.w	d0

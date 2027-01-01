@@ -49,6 +49,7 @@ Mv_Ativo:
 ; No lugar de "move.w (a0,d0.w), d1 / jsr loc_255C(pc)" de Fighter_TakeDamage (duas cópias), sem aumentar o código de lá
 Mv_DanoJogo:
 	move.w	(a0,d0.w), d1
+	jsr	(Cx_NumNovo).l			; o nosso número (caixas.asm)
 	bsr.s	Mv_Dano
 	jmp	(loc_255C).l
 
@@ -178,14 +179,57 @@ St_Veiculo:
 .guardado:
 	moveq	#0, d0
 	move.w	(Mv_N).l, d0
-	beq.s	.semcopia
+	beq.w	.semcopia
 	lsl.l	#5, d0
 	lea	(STEVE+$40).l, a0
 	move.l	#Mv_Copia, (a0)
 	move.l	a3, 4(a0)
 	move.l	d0, 8(a0)
 	move.w	#10, $24(a0)			; o motor copia
+	; as telas acompanham o painel (v0.16): o painel é do plano A e anda com a câmera dos inimigos (zoom de quem age, tranco, tremor).
+	; Cada peça copiada (todas SPRITE) passa pela mesma conta da CAMADA: posição pela câmera e escala multiplicada.
+	movea.l	a3, a0
 	adda.l	d0, a3
+	lea	(St_CamE).l, a1
+	cmpi.w	#256, 4(a1)
+	bne.s	.anda
+	tst.l	(a1)
+	beq.s	.semcopia
+.anda:
+	move.w	(Mv_N).l, d4
+	subq.w	#1, d4
+.peca:
+	cmpi.b	#3, (a0)
+	bne.s	.outra
+	move.w	8(a0), d1
+	subi.w	#160*16, d1
+	muls.w	4(a1), d1
+	asr.l	#8, d1
+	addi.w	#160*16, d1
+	add.w	(a1), d1
+	move.w	d1, 8(a0)
+	move.w	10(a0), d1
+	subi.w	#104*16, d1
+	muls.w	4(a1), d1
+	asr.l	#8, d1
+	addi.w	#104*16, d1
+	add.w	2(a1), d1
+	move.w	d1, 10(a0)
+	moveq	#12, d3
+.esc:
+	move.w	(a0,d3.w), d1
+	bne.s	.tem
+	move.w	#256, d1
+.tem:
+	mulu.w	4(a1), d1
+	lsr.l	#8, d1
+	move.w	d1, (a0,d3.w)
+	addq.w	#2, d3
+	cmpi.w	#16, d3
+	bne.s	.esc
+.outra:
+	lea	32(a0), a0
+	dbf	d4, .peca
 .semcopia:
 	tst.b	(Mv_Msg).l
 	beq.w	.fim
@@ -193,31 +237,53 @@ St_Veiculo:
 	beq.w	.fim
 	tst.w	(Mv_MsgH).l
 	beq.w	.fim
-	; o miolo da janela de mensagem, na tela da esquerda, abaixo do SP
+	; o miolo da janela de mensagem, na tela da esquerda, abaixo do SP. Pela câmera do painel, como as telas:
+	; recorte nos pontos levados pela câmera; CAMADA com pivô = (160,104) - delta, deslocamento = delta + câmera, escala da câmera
+	; (delta = destino - origem sem câmera), que dá destino = câmera(origem + delta).
+	lea	(St_CamE).l, a1
 	move.w	(Mv_XE).l, d1
 	addi.w	#Mv_MARG-1, d1			; x de destino
 	move.w	#Mv_TY+13, d2			; y de destino
+	movem.w	d1-d2, -(sp)
+	jsr	(St_NaCamera).l
+	asr.w	#4, d1
+	asr.w	#4, d2
 	StCmd	StC_Recorte
 	move.w	d1, -32+4(a3)
 	move.w	d2, -32+6(a3)
 	move.w	(Mv_MsgW).l, d0
 	lsl.w	#3, d0
+	mulu.w	4(a1), d0
+	lsr.l	#8, d0
 	move.w	d0, -32+8(a3)
 	move.w	(Mv_MsgH).l, d0
 	lsl.w	#3, d0
+	mulu.w	4(a1), d0
+	lsr.l	#8, d0
 	move.w	d0, -32+10(a3)
+	movem.w	(sp)+, d1-d2
 	StCmd	StC_Camada
 	move.w	#$12, -32+4(a3)
+	move.w	4(a1), -32+14(a3)
+	move.w	4(a1), -32+16(a3)
 	move.w	(Mv_MsgC).l, d0
 	lsl.w	#3, d0
 	sub.w	d0, d1
-	lsl.w	#4, d1
+	lsl.w	#4, d1				; delta x, 1/16
+	move.w	#160*16, d0
+	sub.w	d1, d0
+	move.w	d0, -32+10(a3)
+	add.w	(a1), d1
 	move.w	d1, -32+20(a3)
 	move.w	(Mv_MsgL).l, d0
 	lsl.w	#3, d0
 	move.b	d0, -32+28(a3)			; só as linhas do miolo
 	sub.w	d0, d2
-	lsl.w	#4, d2
+	lsl.w	#4, d2				; delta y
+	move.w	#104*16, d3
+	sub.w	d2, d3
+	move.w	d3, -32+12(a3)
+	add.w	2(a1), d2
 	move.w	d2, -32+22(a3)
 	move.w	(Mv_MsgH).l, d1
 	lsl.w	#3, d1

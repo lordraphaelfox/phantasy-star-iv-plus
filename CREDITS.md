@@ -16,9 +16,9 @@ The retranslation's readme ([template from his repository](third-party/excalibur
 | What | Who | How it's used |
 |---|---|---|
 | [VoxCPM2](https://huggingface.co/openbmb/VoxCPM2) (Apache-2.0) | OpenBMB | Generated the 110 battle cries from voice descriptions, with no recording of a real person as reference |
-| Palatino Linotype Bold and Arial Bold | Linotype, Monotype | Letters of the battle menus and button icons, drawn as images. The font files aren't distributed |
+| Palatino Linotype Bold, Arial Bold, Impact and Perpetua Titling MT Bold | Linotype, Monotype | Letters of the battle menus and button icons, damage numbers and attack names, drawn as images. The font files aren't distributed |
 | [PSIVRecomp](https://github.com/MotaviaWorks/PSIVRecomp) (GPL-3.0) | PsiLok / MotaviaWorks | Ideas and reference for widescreen, Strike Zoom, party cards, options and image effects. No code, art or sound |
-| [Clair Obscur: Expedition 33](https://www.expedition33.com) | Sandfall Interactive | Inspiration for the style of the battle menus. The plates and buttons are drawn by code |
+| [Clair Obscur: Expedition 33](https://www.expedition33.com) | Sandfall Interactive | Inspiration for the style of the battle menus and damage numbers. The plates and buttons are drawn by code |
 
 ## Tools and documentation
 

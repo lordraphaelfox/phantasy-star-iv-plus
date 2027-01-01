@@ -2,10 +2,10 @@
 
 **English** | [Português](README.pt-BR.md)
 
-A mod for Phantasy Star IV: The End of the Millennium on the Mega Drive / Genesis. New battle menus, a camera that moves in on each attack, a 400-pixel picture, lights and weather, remastered music, battle cries, several save slots, and English or Brazilian Portuguese. Version 0.15.1 beta.
+A mod for Phantasy Star IV: The End of the Millennium on the Mega Drive / Genesis. New battle menus, a camera that moves in on each attack, a 400-pixel picture, lights and weather, remastered music, battle cries, several save slots, and English or Brazilian Portuguese. Version 0.16.1 beta.
 
 > [!IMPORTANT]
-> **This mod only runs on the [Genesis Plus GX Steve](https://github.com/lordraphaelfox/genesis-plus-gx-steve) core in RetroArch, with CPU Speed at 500%.** On any other core it shows a warning screen. [How to install](#how-to-install) takes you through it.
+> **This mod only runs on the [Genesis Plus GX Steve](https://github.com/lordraphaelfox/genesis-plus-gx-steve) core in RetroArch, with CPU Speed at 500%.** On any other core it shows a warning screen. Since 0.16 it needs **v0.10 or newer** of that core, so update yours if you installed it before January 2027. [How to install](#how-to-install) takes you through it.
 
 **[Download the mod (phantasy-star-iv-plus.bps)](../../raw/main/patches/phantasy-star-iv-plus.bps)**
 
@@ -13,11 +13,13 @@ Video: https://youtu.be/4h_qupE511w
 
 ![The party attacks and the camera moves in, in the 400-pixel picture](imagens/batalha.png)
 
+![Rika casts Wat, with the name of the technique across the top](imagens/golpe.png)
+
 ![The battle menu: one button per command, with cost and description](imagens/menu-batalha.png)
 
 ![Piata in widescreen](imagens/cidade.png)
 
-The file holds only the changes, about 1.4 MB. To play, you need your own Phantasy Star IV ROM.
+The file holds only the changes, about 1.5 MB. To play, you need your own Phantasy Star IV ROM.
 
 - [What the mod changes](#what-the-mod-changes)
 - [How to install](#how-to-install)
@@ -35,8 +37,10 @@ The file holds only the changes, about 1.4 MB. To play, you need your own Phanta
 - **The list tells you what you're picking.** It has the cost, description, and whether the enemy is weak to it, resists it or is immune.
 - **Combos on a list.** Only the ones you can do right now show up. One press gives the orders and the members act one after the other, so the combo comes out.
 - **Strike Zoom and a moving camera.** It closes in on each attack and special, and looks over the shoulder of whoever shoots or casts at an enemy. Vehicle battles get the zoom too.
-- **Message and damage boxes sit above the party's heads**, so they no longer cover the characters.
-- **Vehicle battles have their own console.** Each of the three vehicles gets a panel: one button per action on the right, and on the left a screen with the weapon, its range and power, and the game's messages.
+- **The game's blue boxes are gone from battle.** Damage lands as a big number next to whoever took it: white on an enemy, red on your party, green for healing, blue for TP.
+- **Special attacks announce themselves.** The name of the technique, skill or combo opens in gold at the top of the screen, for enemies too.
+- **Messages, experience and level-ups** come on a small card under the action, and the enemy you're aiming at has its name in the corner. With the MD3 controller setting, the original command menus stay.
+- **Vehicle battles have their own console.** Each of the three vehicles gets a panel: one button per action on the right, and on the left a screen with the weapon, its range and power, and the game's messages. The screens move with the panel when the camera zooms.
 - **Attackers go to their target and back**, with hit sparks and chips in the enemy's color.
 - **Hold the defend button** to speed up the round.
 - **If you lose**, you can try the same battle again or go back to your last save.
@@ -97,7 +101,7 @@ Six pages. Among the settings:
 | | |
 |---|---|
 | ROM you need | `Phantasy Star IV (USA)` (No-Intro), 3,145,728 bytes, CRC32 `FE236442` |
-| Result | 6,750,208 bytes, CRC32 `EB41F737` |
+| Result | 6,881,280 bytes, CRC32 `C1F5E04E` |
 
 Apply `phantasy-star-iv-plus.bps` to the original US ROM with [Flips](https://github.com/Sir-Walrus/Flips) or [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/). Don't apply it over another translation or hack. Name the result `Phantasy Star IV Plus.bin`.
 
@@ -152,6 +156,7 @@ It's a beta.
 - A new game writes over the autosave.
 - "Try again" restarts the same battle. Against a party that can't win it, load your last save.
 - I haven't tested loading a save made in the original game.
+- In vehicle battles, the zoom cuts off the edge of the text on the left screen for a moment.
 - At 100% CPU Speed battles slow down and some effects turn themselves off. Use 500%.
 - On a slow device the core drops some effects to keep the speed.
 - Netplay between two devices hasn't been tried, and vibration hasn't been checked on every controller.

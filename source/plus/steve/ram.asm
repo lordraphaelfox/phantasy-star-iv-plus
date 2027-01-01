@@ -22,7 +22,7 @@ St_Tempo	= St_RAM+0		; long: quadros do jogo (listas montadas)
 St_Qual		= St_RAM+4		; byte: lista em montagem
 St_Pronta	= St_RAM+5		; byte: há lista para entregar no próximo V-int
 St_N		= St_RAM+6		; word: comandos dela
-St_Desliga	= PlusRes_RAM+0		; byte (testes): 1 = sem lista, a tela do VDP
+St_Desliga	= PlusRes_RAM+0		; byte (testes): 1 = sem lista, a tela do VDP; 2 = lista ligada, sem os números, o letreiro e os cartões da batalha (caixas.asm)
 
 ; transição para a batalha
 St_Tr		= St_RAM+$10		; byte: 0 nada, 1 fotografa o mapa, 2 carregando, 3 abrindo sobre a batalha

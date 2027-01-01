@@ -1174,6 +1174,7 @@ St_Batalha:
 	jsr	(Mv_Janelas).l
 .transicao:
 	bsr.w	St_Cartas
+	jsr	(Cx_Sobre).l			; números, letreiro e mensagens nossos, por cima de tudo (caixas.asm)
 	cmpi.b	#3, (St_Tr).l
 	bne.s	.fim
 	bsr.w	St_PoeFoto
