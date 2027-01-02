@@ -13,11 +13,11 @@ argb = lambda im: b"".join(bytes((a, r, g, b)) for r, g, b, a in im.getdata())
 COD = {0: " "}; COD.update({1 + i: chr(65 + i) for i in range(26)}); COD.update({27 + i: str(i) for i in range(10)}); COD.update({37 + i: str(i) for i in range(10)})
 COD.update({57 + i: chr(97 + i) for i in range(26)})
 COD.update({0x31: "-", 0x32: "!", 0x33: "?", 0x34: ":", 0x35: "°", 0x53: ".", 0x54: "'", 0x55: ",", 0x57: "ü", 0x7B: "(", 0x7C: ")", 0x7D: "+", 126: "/"})
-COD.update({0x58: "á", 0x59: "à", 0x5B: "â", 0x5C: "ã", 0x5D: "é", 0x5E: "ê", 0x5F: "í", 0x60: "ó", 0x61: "ô", 0x62: "õ", 0x63: "ú", 0x64: "ç", 0x65: "Á", 0x69: "À", 0x6A: "Â", 0x6B: "Ã",
-            0x6C: "É", 0x6D: "Ê", 0x6E: "Í", 0x6F: "Ó", 0x70: "Ô", 0x73: "Õ", 0x74: "Ú", 0x75: "Ç"})
+COD.update({0x58: "á", 0x59: "à", 0x5B: "â", 0x5C: "ã", 0x5D: "é", 0x5E: "ê", 0x5F: "í", 0x60: "ó", 0x61: "ô", 0x62: "õ", 0x63: "ú", 0x64: "ç", 0x65: "Á", 0x69: "À", 0x6A: "ñ", 0x6B: "Ã",
+            0x6C: "É", 0x6D: "Ñ", 0x6E: "Í", 0x6F: "Ó", 0x70: "¿", 0x73: "¡", 0x74: "Ú", 0x75: "Ç"})
 glifos = [COD.get(c, "") for c in range(128)]; ACE = bytearray(5 * 128)
-for n, tab in enumerate(("áéíóúÁÉÍÓÚ", "àÀ", "âêôÂÊÔ", "ãõÃÕ", "çÇ")):
-    base = str.maketrans("áéíóúàâêôãõçÁÉÍÓÚÀÂÊÔÃÕÇ", "aeiouaaeoaocAEIOUAAEOAOC")
+for n, tab in enumerate(("áéíóúÁÉÍÓÚ", "àÀ", "âêô", "ãõÃñÑ", "çÇ")):
+    base = str.maketrans("áéíóúàâêôãõçñÁÉÍÓÚÀÃÇÑ", "aeiouaaeoaocnAEIOUAACN")
     for ch in tab: ACE[n * 128 + [c for c, v in COD.items() if v == ch.translate(base)][0]] = [c for c, v in COD.items() if v == ch][0]
 GW, GH = 16, 17; GR, PQ = ImageFont.truetype(FT, 11 * K), ImageFont.truetype(FT, 9 * K)
 def letra(c):

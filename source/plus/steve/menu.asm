@@ -741,6 +741,10 @@ Mn_Item:
 	bne.s	.pode
 	move.l	#Mn_PalCinza, d5
 .pode:
+	cmpi.w	#8, d3
+	bne.s	.nome
+	addi.w	#14, d6				; combo não tem custo à direita: o nome pode ir até lá
+.nome:
 	jsr	(PB_NomeAcao).l
 	movea.l	a0, a2
 	moveq	#-9, d2
@@ -788,7 +792,7 @@ Mn_Item:
 	move.w	d6, d1
 .xefic:
 	moveq	#1, d2
-	move.w	#Mn_CX1+6, d6
+	move.w	#Mn_CX1+11, d6
 	move.w	d3, -(sp)
 	bsr.w	Mn_Texto
 	move.w	(sp)+, d3

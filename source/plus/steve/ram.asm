@@ -124,6 +124,7 @@ St_SoMasc	= $806AE9		; byte: casa de quem o inimigo golpeia neste quadro: só el
 St_SoUlt	= $806AEA		; byte: a última
 St_SoT		= $806AEB		; byte: 0 a So_T, quanto os outros já desceram para trás das cartas
 St_SoX		= $806AEC		; word: x em que a arte dele estava no plano A
+St_Abriu	= $806AEE		; word: ator cujo golpe já mostrou o número: a câmera abre uma vez só na vez dele; 0 = nenhum
 St_OmbFim	= $806AF0
 Vv_PedCor	= $806AF0		; 4 longs: cor das lascas de cada inimigo, RGB
 St_LzF		= $806E0A		; byte: força da fonte em exame

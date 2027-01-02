@@ -120,7 +120,7 @@ St_Acao:
 	tst.w	(a0)
 	beq.s	.outrodano
 	cmpi.b	#$D, fighter_routine+1(a0)
-	beq.w	.nada
+	beq.w	.abriu
 .outrodano:
 	lea	$40(a0), a0
 	dbf	d2, .dano
@@ -155,7 +155,7 @@ St_Acao:
 	ble.w	.fim
 	move.b	fighter_routine+1(a0), d2
 	cmpi.b	#$D, d2				; número do dano na tela
-	beq.w	.nada
+	beq.w	.abriu
 	move.w	fighter_x_pos(a0), d7		; alvo
 	subi.w	#$80+160, d7
 	move.w	d7, (St_OmbAlvo).l
@@ -255,10 +255,33 @@ St_Acao:
 	lsl.l	#8, d7
 .fim:
 	rts
+.abriu:
+	move.w	d4, (St_Abriu).l		; some o número e o inimigo ainda morre na vez do mesmo ator: sem isto a câmera chegava perto de novo (v0.17)
 .nada:
 	moveq	#0, d6
 	moveq	#0, d7
 	clr.b	(St_Age).l
+	rts
+
+; O golpe deste ator já mostrou o número: a câmera continua aberta até a vez passar. Só a câmera: St_Age segue valendo para luz e partículas.
+; -> Z = 0 se aberta (aí d6 = d7 = 0)
+St_JaAbriu:
+	move.w	(St_Abriu).l, d0
+	beq.s	.nao
+	cmp.w	(Current_Actor_Index).l, d0
+	bne.s	.solta
+	tst.w	(Battle_Routine).l
+	bne.s	.solta
+	moveq	#0, d6
+	moveq	#0, d7
+	clr.b	(St_Atira).l
+	clr.b	(St_SegPar).l
+	moveq	#1, d0
+	rts
+.solta:
+	clr.w	(St_Abriu).l
+	moveq	#0, d0
+.nao:
 	rts
 
 ; Os sprites do quadro: quantos, centro e cor da paleta deles. -> St_LuzN, X, Y, Cor
@@ -713,6 +736,7 @@ St_Camera:
 	bsr.w	St_MedeSprites
 	bsr.w	St_Herois
 	bsr.w	St_Acao
+	bsr.w	St_JaAbriu
 	tst.w	(Vehicle_Index).w
 	bne.s	.semdesl			; no veículo o jogo já centraliza o alvo
 	tst.b	(Opc_Efeitos).l
@@ -757,6 +781,8 @@ St_Camera:
 	bsr.w	St_Mola
 	; zoom: um só, do aviso ao último golpe
 	moveq	#0, d0
+	tst.w	(St_Abriu).l
+	bne.s	.alvozoom
 	move.b	(St_Age).l, d1
 	beq.s	.alvozoom
 	moveq	#Cam_ACAO, d0

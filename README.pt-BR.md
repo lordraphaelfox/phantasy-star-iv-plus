@@ -2,7 +2,7 @@
 
 [English](README.md) | **Português**
 
-Mod de Phantasy Star IV: The End of the Millennium, do Mega Drive. Menus de batalha novos, câmera que chega perto em cada ataque, imagem de 400 pixels, luz e clima, música remasterizada, gritos de batalha, vários espaços de save e o jogo em inglês ou português do Brasil. Versão 0.16.2 beta.
+Mod de Phantasy Star IV: The End of the Millennium, do Mega Drive. Menus de batalha novos, câmera que chega perto em cada ataque, imagem de 400 pixels, luz e clima, música remasterizada, gritos de batalha, vários espaços de save e o jogo em inglês, português do Brasil ou espanhol. Versão 0.17.1 beta.
 
 > [!IMPORTANT]
 > **Este mod só roda no núcleo [Genesis Plus GX Steve](https://github.com/lordraphaelfox/genesis-plus-gx-steve), do RetroArch, com CPU Speed em 500%.** Em qualquer outro núcleo aparece uma tela de aviso. Desde a 0.16 ele pede a **v0.10 ou mais nova** desse núcleo: se você instalou o seu antes de janeiro de 2027, atualize. O passo a passo está em [Como instalar](#como-instalar).
@@ -58,11 +58,11 @@ O arquivo tem só as mudanças, cerca de 1,5 MB. Para jogar você precisa da sua
 
 Seis páginas. Entre elas:
 
-- Inglês ou português. Na primeira vez, uma tela com bandeiras pergunta.
+- Inglês, português ou espanhol. Na primeira vez, uma tela com bandeiras pergunta.
 - Controle: Xbox (padrão), MD3 (os menus originais da batalha) ou MD6.
 - Experiência e mesetas em 1x, 2x ou 4x. Batalhas no caminho normais, pela metade ou nenhuma.
 - Itens que também devolvem TP (desligado de fábrica) e TP que volta enquanto você anda (desligado, 1%, 2% ou 5%, **1% de fábrica**).
-- Velocidade do texto, da batalha e ordem dos botões, guardadas em cada save.
+- Velocidade do texto e da batalha (as duas começam em 1, a mais rápida) e ordem dos botões, guardadas em cada save.
 - Strike Zoom, efeitos visuais, cores, clarões, clima e luz, cenário vivo, mergulho no planeta, vibração.
 - Chip de som, gritos de batalha e sons do lugar.
 - Uma página de truques: HP sempre cheio, TP sempre cheio, inimigos com 1 de HP, mesetas sem fim.
@@ -91,7 +91,7 @@ Seis páginas. Entre elas:
 ### Tradução e correções
 
 - O texto em inglês é a **[retradução do Excalibur_Z](https://github.com/ExcalZ/ps4-retranslation)**, feita do japonês, embutida no mod. Voltei aos nomes conhecidos (Chaz, Alys, Rune, Wren, Foi, Res).
-- O português do Brasil foi escrito para este mod.
+- O português do Brasil e o espanhol foram escritos para este mod. O espanhol é o latino neutro, com "ustedes".
 - Entram as correções da disassembly do lory90, inclusive **quatro mudanças de equilíbrio** que o patch do Excalibur_Z deixa de fora: a Igglanova fica imune a status como os outros chefes, a Psy-Robe protege de ataque psíquico, o Raja não equipa a Psycho Wand e a Shadow Blade penaliza menos os atributos. Os dois inimigos que o jogo nunca usou voltaram.
 
 ## Como instalar
@@ -101,7 +101,7 @@ Seis páginas. Entre elas:
 | | |
 |---|---|
 | ROM necessária | `Phantasy Star IV (USA)` (No-Intro), 3.145.728 bytes, CRC32 `FE236442` |
-| Resultado | 6.881.280 bytes, CRC32 `98B8D381` |
+| Resultado | 6.881.280 bytes, CRC32 `04DE413C` |
 
 Aplique o `phantasy-star-iv-plus.bps` na ROM americana original com o [Flips](https://github.com/Sir-Walrus/Flips) ou o [Rom Patcher JS](https://www.marcrobledo.com/RomPatcher.js/). Não aplique por cima de outra tradução ou hack. Dê ao resultado o nome `Phantasy Star IV Plus.bin`.
 

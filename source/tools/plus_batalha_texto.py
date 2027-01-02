@@ -1,6 +1,7 @@
 """Gera ps4disasm/plus/batalha_texto.asm (textos da interface de batalha) a partir da lista abaixo.
 No texto em português: / agudo, ` grave, ^ circunflexo, ~ til, _ cedilha, antes da letra."""
 from pathlib import Path
+import espanhol_mod, letras
 T = [
  ("Nada","",""),("A","A","A"),("B","B","B"),("C","C","C"),("X","X","X"),("Y","Y","Y"),("Z","Z","Z"),("START","START","START"),
  ("Setas","< >","< >"),("Vezes","x","x"),("TP","TP","TP"),("HP","HP","HP"),
@@ -51,13 +52,14 @@ def cod(c):
     if "A"<=c<="Z": return ord(c)-64
     if "a"<=c<="z": return ord(c)-97+57
     if "0"<=c<="9": return ord(c)-48+27
-    d={" ":0,"-":0x31,"!":0x32,"?":0x33,":":0x34,".":0x53,"'":0x54,",":0x55,"<":None,">":None}
+    d={" ":0,"-":0x31,"!":0x32,"?":0x33,":":0x34,".":0x53,"'":0x54,",":0x55,"¿":letras.MENU["¿"],"¡":letras.MENU["¡"]}
     return d[c]
 o=["; Gerado por tools/plus_batalha_texto.py. Não editar à mão.",""]
+assert not set(espanhol_mod.BAT)-{t[0] for t in T}
 for i,t in enumerate(T): o.append("PB_T_%s = %d"%(t[0],i))
-o+=["","PB_Textos:"]+["\tdc.l\tPB_TxE%d, PB_TxP%d"%(i,i) for i in range(len(T))]
+o+=["","PB_Textos:"]+["\tdc.l\tPB_TxE%d, PB_TxP%d, PB_TxS%d"%(i,i,i) for i in range(len(T))]
 for i,t in enumerate(T):
-    for l,s in (("E",t[1]),("P",t[2])):
+    for l,s in (("E",t[1]),("P",t[2]),("S",espanhol_mod.BAT.get(t[0],t[1]))):
         if s=="< >": b=[0x7F,6,0,0,0x7F,7,0,0]
         elif s=="|": b=[0x7F,8,0]
         else: b=[x for c in s for x in ((0x7F,TR[c]) if c in TR else (cod(c),))]

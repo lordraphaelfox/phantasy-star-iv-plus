@@ -10,6 +10,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw
 AQUI = Path(__file__).resolve().parent
 sys.path.insert(0, str(AQUI))
+import espanhol_mod as ES
 SAI = AQUI.parent / "ps4disasm/plus"
 
 # ------------------------------------------------------------------ fonte
@@ -44,16 +45,17 @@ FORMAS = {
     "_": ["", "", "", "", "", "", ".######."],
     "<": [".....#..", "...###..", ".#####..", "#######.", ".#####..", "...###..", ".....#.."],       # seta esquerda
     ">": [".#......", ".###....", ".#####..", ".######.", ".#####..", ".###....", ".#......"],       # seta direita
+    "¿": ["...##...", "", "...##...", "..##....", ".##.....", ".##..##.", "..####.."], "¡": ["..##....", "..##....", "", "..##....", "..##....", "..##....", "..##...."],
     "*": [".#......", ".###....", ".#####..", ".######.", ".#####..", ".###....", ".#......"],
 }
 AGUDO, GRAVE, CIRC, TIL = ["....##..", "...##..."], ["..##....", "...##..."], ["...#....", "..#.#..."], ["..##.#..", ".#.##..."]
 ACENTOS = {"á": ("a", AGUDO), "à": ("a", GRAVE), "â": ("a", CIRC), "ã": ("a", TIL), "é": ("e", AGUDO), "ê": ("e", CIRC),
-           "ó": ("o", AGUDO), "ô": ("o", CIRC), "õ": ("o", TIL), "ú": ("u", AGUDO),
+           "ñ": ("n", TIL), "Ñ": ("N", TIL), "ó": ("o", AGUDO), "ô": ("o", CIRC), "õ": ("o", TIL), "ú": ("u", AGUDO),
            "Á": ("A", AGUDO), "Â": ("A", CIRC), "Ã": ("A", TIL), "É": ("E", AGUDO), "Ê": ("E", CIRC), "Í": ("I", AGUDO),
            "Ó": ("O", AGUDO), "Ô": ("O", CIRC), "Õ": ("O", TIL), "Ú": ("U", AGUDO)}
 BORDAS = ["\x01", "\x02", "\x03"]       # canto, traço, lado (o resto por espelho)
 LETRAS = (" ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789.,:;!?-/()'&%+_<>"
-          "áàâãçéêíóôõúÁÂÃÇÉÊÍÓÔÕÚ")
+          "áàâãçéêíóôõúÁñÑÇÉ¿ÍÓ¡ÕÚ")      # Â Ã Ê Ô não aparecem em texto nenhum: dão lugar ao espanhol
 COD = {c: i for i, c in enumerate(LETRAS)}
 N_GLIFOS = 112
 COD_CANTO, COD_TRACO, COD_LADO = len(LETRAS), len(LETRAS) + 1, len(LETRAS) + 2
@@ -167,6 +169,34 @@ def bandeira_brasil():
     return im
 
 
+def reduz(im):
+    """96x64 -> 80x56, para caberem três na tela: cada ponto leva a cor que mais aparece nele."""
+    im = im.resize((96 * 5, 64 * 7), Image.NEAREST)
+    p, o = im.load(), Image.new("P", (80, 56))
+    for y in range(56):
+        for x in range(80):
+            c = [p[x * 6 + i, y * 8 + j] for i in range(6) for j in range(8)]
+            o.putpixel((x, y), max(set(c), key=c.count))
+    return o
+
+
+def bandeira_mexico():
+    """80x56, na paleta da americana. Cores: 1 vermelho, 2 branco, 5 verde, 6 marrom da águia, 7 marrom escuro, 8 dourado."""
+    im = Image.new("P", (80, 56), 2)
+    d = ImageDraw.Draw(im)
+    d.rectangle((0, 0, 26, 55), fill=5)
+    d.rectangle((53, 0, 79, 55), fill=1)
+    aguia = ["......666......", ".....66686.....", "....6666.8.....", "66..6666.......", "666.66666..66..", ".6666666666666.", ".76666666666666", "..7666666666776",
+             "...76666667776.", "....766666677..", ".....7666677...", "....8.7667.....", "...8..8.78.....", ".5...8888....5.", ".55...55....55.", "..555.555.555..", "....5555555...."]
+    for y, l in enumerate(aguia):
+        for x, c in enumerate(l):
+            if c != ".":
+                im.putpixel((32 + x + (x > 7), 19 + y), int(c))
+                if x == 7:
+                    im.putpixel((40, 19 + y), int(c))
+    return im
+
+
 def plus():
     """PLUS dourado de 56x32 para o título, com os índices da paleta 0 do logo (1 claro, 2..5 dourado ao marrom), contorno 9."""
     E, W, H = 8, 56, 32
@@ -238,6 +268,7 @@ T = {
     # valores
     "V_En": ("English", "English"),
     "V_Pt": ("Português", "Português"),
+    "V_Es": ("Español", "Español"),
     "V_6b": ("MD6", "MD6"), "V_Xb": ("Xbox", "Xbox"),
     "V_3b": ("MD3", "MD3"),
     "V_1x": ("1x", "1x"), "V_2x": ("2x", "2x"), "V_4x": ("4x", "4x"),
@@ -337,6 +368,9 @@ T = {
     "Id_2": ("Escolha o seu idioma", "Escolha o seu idioma"),
     "Id_En": ("English", "English"),
     "Id_Pt": ("Português", "Português"),
+    "Id_Es": ("Español", "Español"),
+    "Id_5": ("Elige tu idioma", "Elige tu idioma"),
+    "Id_6": ("Puedes cambiarlo luego en las opciones.",) * 2,
     "Id_3": ("You can change it later in the options.", "You can change it later in the options."),
     "Id_4": ("Dá para mudar depois nas opções.", "Dá para mudar depois nas opções."),
 }
@@ -364,7 +398,7 @@ def main():
     le_fonte()
     (SAI / "opc_fonte.bin").write_bytes(faz_fonte(1))
     (SAI / "opc_fonte_vazada.bin").write_bytes(faz_fonte(0))
-    for nome, im, n in (("opc_eua", bandeira_eua(), 96), ("opc_brasil", bandeira_brasil(), 96), ("opc_plus", plus(), 28)):
+    for nome, im, n in (("opc_eua", reduz(bandeira_eua()), 70), ("opc_brasil", reduz(bandeira_brasil()), 70), ("opc_mexico", bandeira_mexico(), 70), ("opc_plus", plus(), 28)):
         b = para_tiles(im)
         assert len(b) == n * 32
         (SAI / (nome + ".bin")).write_bytes(b)
@@ -376,30 +410,33 @@ def main():
         L.append(f"{rot}:")
         for i in range(0, len(b), 24):
             L.append("\tdc.b\t" + ", ".join(f"${x:02X}" for x in b[i:i + 24]))
-    def par(nome, en, pt, maxl=38):
-        for s in (en, pt):
+    def par(nome, en, pt, es, maxl=38):
+        for s in (en, pt, es):
             for l in s.split("\n"):
                 assert len(l) <= maxl, (nome, l, len(l))
-        L.append(f"OpcT_{nome}:\tdc.l\tOpcTe_{nome}, OpcT{'e' if en == pt else 'p'}_{nome}")
-    todos = {k: v for k, v in T.items()}
+        L.append(f"OpcT_{nome}:\tdc.l\tOpcTe_{nome}, OpcT{'e' if en == pt else 'p'}_{nome}, OpcT{'e' if es == en else 'p' if es == pt else 's'}_{nome}")
+    assert not set(ES.OPC) - set(T), set(ES.OPC) - set(T)
+    todos = {k: (*v, ES.OPC.get(k, v[0])) for k, v in T.items()}
     for i, n in enumerate(NOMES):
-        todos[f"Nome{i}"] = (n, n)
+        todos[f"Nome{i}"] = (n, n, n)
     for i, n in enumerate(MUNDOS):
-        todos[f"Mundo{i}"] = n
+        todos[f"Mundo{i}"] = (*n, ES.MUNDOS.get(n[0], n[0]))
     for i, n in enumerate(LUGARES):
-        todos[f"Lugar{i}"] = (n, n) if isinstance(n, str) else n
+        todos[f"Lugar{i}"] = (n, n, n) if isinstance(n, str) else (*n, ES.LUGARES.get(n[0], n[0]))
         assert all(len(x) <= 18 for x in todos[f"Lugar{i}"]), n
     L.append("\teven")
-    for k, (en, pt) in todos.items():
+    for k, (en, pt, es) in todos.items():
         if k[:2] in ("O_",):
-            assert len(en) <= 20 and len(pt) <= 20, k
+            assert max(len(en), len(pt), len(es)) <= 20, k
         if k[:2] == "V_":
-            assert len(en) <= 15 and len(pt) <= 15, k
-        par(k, en, pt, 39 if k.startswith(("M_", "Id_")) else 38)
-    for k, (en, pt) in todos.items():
+            assert max(len(en), len(pt), len(es)) <= 15, k
+        par(k, en, pt, es, 39 if k.startswith(("M_", "Id_")) else 38)
+    for k, (en, pt, es) in todos.items():
         db(f"OpcTe_{k}", en)
         if pt != en:
             db(f"OpcTp_{k}", pt)
+        if es not in (en, pt):
+            db(f"OpcTs_{k}", es)
     L.append("\teven")
     L.append("OpcX_Tab:\t; par do Mega Drive, par com os botões do Xbox")
     L.extend(f"\tdc.l\tOpcT_{k[2:]}, OpcT_{k}" for k in T if k.startswith("X_")); L.append("\tdc.l\t0")

@@ -561,14 +561,10 @@ PB_TextoN:
 	rts
 PB_TextoPtr:
 	movem.l	d2, -(sp)
-	add.w	d2, d2
-	tst.b	(Opc_Idioma).l
-	beq.s	.en
-	addq.w	#1, d2
-.en:	add.w	d2, d2
-	add.w	d2, d2
+	mulu.w	#12, d2
 	lea	(PB_Textos).l, a0
-	movea.l	(a0,d2.w), a0
+	adda.w	d2, a0
+	jsr	(Opc_Par).l
 	movem.l	(sp)+, d2
 	rts
 
@@ -596,9 +592,9 @@ PB_Numero:
 PB_Traduz:
 	movem.l	d0/a2, -(sp)
 	cmpa.l	#VWFMENU_NAMES_LO, a0
-	bcs.s	.f
+	bcs.s	.solto
 	cmpa.l	#VWFMENU_NAMES_HI, a0
-	bcc.s	.f
+	bcc.s	.solto
 	move.l	a0, d0
 	subi.l	#VWFMENU_NAMES_LO, d0
 	add.l	d0, d0
@@ -621,6 +617,11 @@ PB_Traduz:
 	endif
 .f:	movem.l	(sp)+, d0/a2
 	rts
+.solto:				; nomes de combo e de ataque de veículo ficam fora da lista: são trocados como texto
+	ifdef Plus_TextoA0
+	jsr	(Plus_TextoA0).l
+	endif
+	bra.s	.f
 
 ; Nome da ação d3 (comando), d4 (id) -> a0
 PB_NomeAcao:
@@ -2796,14 +2797,10 @@ PB_DescTab:
 	rts
 .pega:	move.w	d4, d0
 	subq.w	#1, d0
-	add.w	d0, d0
-	tst.b	(Opc_Idioma).l
-	beq.s	.ing
-	addq.w	#1, d0
-.ing:	add.w	d0, d0
-	add.w	d0, d0
-	move.l	(a0,d0.w), d0
-	movea.l	d0, a0
+	mulu.w	#12, d0
+	adda.w	d0, a0
+	jsr	(Opc_Par).l
+	move.l	a0, d0
 	rts
 
 ; ---------------------------------------------------------------- grupo visível durante a rodada

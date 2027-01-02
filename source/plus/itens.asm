@@ -373,16 +373,17 @@ PlusI_Pergunta:
 	lea	(loc_68334).l, a0
 	cmpi.b	#8, d0
 	bcs.s	.f
-	lea	(ItN_QuantosEN).l, a0
-	tst.b	(Opc_Idioma).l
-	beq.s	.f
-	lea	(ItN_QuantosPT).l, a0
+	lea	(ItN_Quantos).l, a0
+	jsr	(Opc_Par).l
 .f:	move.l	(sp)+, d0
 	rts
 ItN_QuantosEN:	dc.l	ItN_En, ItN_En, ItN_En, ItN_En
 ItN_QuantosPT:	dc.l	ItN_Pt, ItN_Pt, ItN_Pt, ItN_Pt
+ItN_QuantosES:	dc.l	ItN_Es, ItN_Es, ItN_Es, ItN_Es
+ItN_Quantos:	dc.l	ItN_QuantosEN, ItN_QuantosPT, ItN_QuantosES
 	include	"script/charset.asm"
 ItN_En:	dc.b	".", $FC, "How many do you want?", $FF
 ItN_Pt:	dc.b	".", $FC, "Quantos vai levar?", $FF
+ItN_Es:	dc.b	".", $FC, $6C, "Cu", $51, "ntos vas a llevar?", $FF	; ¿ á
 	charset
 	even

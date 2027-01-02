@@ -8,14 +8,15 @@
 Opc_Autor:
 	dc.b	"SteveMauCarater", $FF
 Opc_Versao:				; única constante de versão do mod
-	dc.b	"v0.16.2", $FF
+	dc.b	"v0.17.1", $FF
 	charset
 	even
 
 OpcV_Tiles	= $680			; 112 tiles: $D000-$DDFF
 OpcV_N		= 112
 OpcV_Eua	= $100
-OpcV_Brasil	= $160
+OpcV_Brasil	= OpcV_Eua+70		; cada bandeira: 10x7 tiles
+OpcV_Mexico	= OpcV_Brasil+70
 OpcV_Plus	= $300			; título
 OpcV_Vazada	= $320
 OpcA_Normal	= $8000|OpcV_Tiles
@@ -322,15 +323,22 @@ Opc_PorControle:
 OpcPC_Fim:
 	rts
 
-; a0 = par de textos (inglês, português), d0 = coluna, d1 = linha, d2 = atributo
+; a0 = os três ponteiros de um texto (inglês, português, espanhol) -> o do idioma escolhido
+Opc_Par:
+	move.l	d0, -(sp)
+	moveq	#0, d0
+	move.b	(Opc_Idioma).l, d0
+	add.w	d0, d0
+	add.w	d0, d0
+	movea.l	(a0,d0.w), a0
+	move.l	(sp)+, d0
+	rts
+
+; a0 = texto nos três idiomas, d0 = coluna, d1 = linha, d2 = atributo
 Opc_TextoPar:
 	move.l	a0, -(sp)
 	bsr.s	Opc_PorControle
-	tst.b	(Opc_Idioma).l
-	beq.s	+
-	addq.l	#4, a0
-+
-	movea.l	(a0), a0
+	bsr.s	Opc_Par
 	bsr.s	Opc_Texto
 	movea.l	(sp)+, a0
 	rts
@@ -362,12 +370,10 @@ OpcTx_Linha:
 Opc_Centro:
 	movem.l	d0/a0-a1, -(sp)
 	bsr.w	Opc_PorControle
+	move.l	a0, -(sp)
+	bsr.s	Opc_Par
 	movea.l	a0, a1
-	tst.b	(Opc_Idioma).l
-	beq.s	+
-	addq.l	#4, a1
-+
-	movea.l	(a1), a1
+	movea.l	(sp)+, a0
 	moveq	#41, d0
 -
 	subq.w	#1, d0
@@ -913,6 +919,11 @@ OpcOp_Linhas:
 	move.w	#OpcA_Escolhido, d2
 +
 	move.w	$C(a1), d0
+	cmpi.b	#2, (Opc_Idioma).l
+	bne.s	+
+	lea	(OpcO_ColEs).l, a2
+	move.b	(a2,d5.w), d0
++
 	moveq	#3, d1
 	bsr.w	Opc_TextoPar
 	lea	$E(a1), a1
@@ -1469,10 +1480,13 @@ Opc_TelaIdioma:
 	trap	#0
 	move.l	#OpcD_Eua>>1, d0
 	move.w	#OpcV_Eua<<5, d1
-	move.w	#96*16, d2
+	move.w	#70*16, d2
 	jsr	(QueueDMACommands).l
 	move.l	#OpcD_Brasil>>1, d0
 	move.w	#OpcV_Brasil<<5, d1
+	jsr	(QueueDMACommands).l
+	move.l	#OpcD_Mexico>>1, d0
+	move.w	#OpcV_Mexico<<5, d1
 	jsr	(QueueDMACommands).l
 	jsr	(VInt_Prepare).l
 	bsr.w	Opc_Veste
@@ -1481,39 +1495,56 @@ Opc_TelaIdioma:
 	moveq	#$1F, d7
 	trap	#1
 	lea	(OpcT_Id_1).l, a0
-	moveq	#4, d1
+	moveq	#3, d1
 	move.w	#OpcA_Normal, d2
 	bsr.w	Opc_Centro
 	lea	(OpcT_Id_2).l, a0
-	moveq	#6, d1
+	moveq	#5, d1
+	bsr.w	Opc_Centro
+	lea	(OpcT_Id_5).l, a0
+	moveq	#7, d1
 	bsr.w	Opc_Centro
 	lea	(OpcT_Id_3).l, a0
-	moveq	#23, d1
+	moveq	#21, d1
 	bsr.w	Opc_Centro
 	lea	(OpcT_Id_4).l, a0
+	moveq	#23, d1
+	bsr.w	Opc_Centro
+	lea	(OpcT_Id_6).l, a0
 	moveq	#25, d1
 	bsr.w	Opc_Centro
-	moveq	#5, d0
+	moveq	#2, d0
 	move.w	#$C000|OpcV_Eua, d2
-	bsr.s	OpcId_Bandeira
-	moveq	#23, d0
+	bsr.w	OpcId_Bandeira
+	moveq	#15, d0
 	move.w	#$E000|OpcV_Brasil, d2
-	bsr.s	OpcId_Bandeira
-	bsr.s	OpcId_Cursor
+	bsr.w	OpcId_Bandeira
+	moveq	#28, d0
+	move.w	#$C000|OpcV_Mexico, d2
+	bsr.w	OpcId_Bandeira
+	bsr.w	OpcId_Cursor
 	jsr	(Pal_FadeIn).l
 -
 	bsr.w	Opc_Quadro
 	move.b	d0, d1
 	andi.b	#$C, d1
-	beq.s	+
-	lsr.b	#3, d1			; esquerda = English, direita = Português
-	cmp.b	(Opc_Idioma).l, d1
-	beq.s	-
-	move.b	d1, (Opc_Idioma).l
+	beq.s	OpcId_Confirma
+	move.b	(Opc_Idioma).l, d2	; English, Português, Español
+	btst	#2, d1
+	bne.s	+
+	addq.b	#1, d2			; direita
+	cmpi.b	#2, d2
+	bhi.s	-
+	bra.s	++
++
+	subq.b	#1, d2			; esquerda
+	bmi.s	-
++
+	move.b	d2, (Opc_Idioma).l
 	bsr.w	Opc_SomMove
 	bsr.s	OpcId_Cursor
 	bra.s	-
-+
+OpcId_Confirma:
 	andi.b	#$F0, d0
 	beq.s	-
 	bsr.w	Opc_SomEscolhe
@@ -1523,14 +1554,14 @@ Opc_TelaIdioma:
 	movem.l	(sp)+, d0-a4
 	rts
 
-OpcId_Bandeira:				; d0 = coluna, d2 = primeiro tile; 12x8, linhas 10 a 17
+OpcId_Bandeira:				; d0 = coluna, d2 = primeiro tile; 10x7, linhas 10 a 16
 	moveq	#10, d1
-	moveq	#7, d4
+	moveq	#6, d4
 -
 	move	sr, -(sp)
 	ori	#$700, sr
 	bsr.w	Opc_Vai
-	moveq	#11, d3
+	moveq	#9, d3
 -
 	move.w	d2, (VDP_Data_Port).l
 	addq.w	#1, d2
@@ -1543,12 +1574,16 @@ OpcId_Bandeira:				; d0 = coluna, d2 = primeiro tile; 12x8, linhas 10 a 17
 OpcId_Cursor:
 	moveq	#0, d5
 -
-	moveq	#4, d0
+	moveq	#1, d0
 	lea	(OpcT_Id_En).l, a0
 	tst.w	d5
 	beq.s	+
-	moveq	#22, d0
+	moveq	#14, d0
 	lea	(OpcT_Id_Pt).l, a0
+	cmpi.w	#1, d5
+	beq.s	+
+	moveq	#27, d0
+	lea	(OpcT_Id_Es).l, a0
 +
 	move.w	#OpcA_Normal, d2
 	cmp.b	(Opc_Idioma).l, d5
@@ -1556,15 +1591,15 @@ OpcId_Cursor:
 	move.w	#OpcA_Escolhido, d2
 +
 	moveq	#9, d1
-	moveq	#14, d3
-	moveq	#10, d4
+	moveq	#12, d3
+	moveq	#9, d4
 	bsr.w	Opc_Caixa
-	moveq	#20, d1
+	moveq	#18, d1
 	bsr.w	Opc_Faixa
-	addq.w	#3, d0
+	addq.w	#2, d0
 	bsr.w	Opc_TextoPar
 	addq.w	#1, d5
-	cmpi.w	#2, d5
+	cmpi.w	#3, d5
 	bne.s	-
 	rts
 
@@ -1577,7 +1612,7 @@ OpcP_Cores:				; 1 fundo, 2 e 3 moldura, 14 sombra, 15 letra
 	dc.w	$0400, $0400, $0EA8, $0842, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, $0200, $0EE6
 	dc.w	$0400, $0400, $0EA8, $0842, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, $0200, $0C86
 OpcP_Bandeiras:
-	dc.w	0, $022C, $0EEE, $0622, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+	dc.w	0, $022C, $0EEE, $0622, 0, $0460, $0248, $0024, $00AC, 0, 0, 0, 0, 0, 0, 0	; EUA (1 a 3) e México (1, 2, 5 a 8)
 	dc.w	0, $0482, $00CE, $0820, $0EEE, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
 
 OpcL_Campo:
@@ -1593,6 +1628,7 @@ OpcL_TitSlots:
 	dc.l	OpcT_Titulo_Cont, OpcT_Titulo_Apaga, OpcT_Titulo_Salva
 
 ; página: opções.l, linhas no título.w, linhas no campo.w, nome.l, coluna.w
+OpcO_ColEs:	dc.b	0, 6, 12, 19, 26, 33	; as abas em espanhol são mais largas
 OpcO_Paginas:
 	dc.l	OpcO_Jogo
 	dc.w	5, 8
@@ -1622,7 +1658,7 @@ OpcO_Paginas:
 ; opção: nome.l, descrição.l, valores.l, endereço.l, quantos.b, passo.b
 OpcO_Jogo:
 	dc.l	OpcT_O_Idioma, OpcT_D_Idioma, OpcW_Idioma, Opc_Idioma
-	dc.b	2, 1
+	dc.b	3, 1
 	dc.l	OpcT_O_Controle, OpcT_D_Controle, OpcW_Controle, Opc_Controle
 	dc.b	3, 1
 	dc.l	OpcT_O_Andar, OpcT_D_Andar, OpcW_Andar, Opc_Andar
@@ -1686,7 +1722,7 @@ OpcO_Trapacas:
 	dc.l	OpcT_O_Rico, OpcT_D_Rico, OpcW_NaoSim, Opc_Rico
 	dc.b	2, 1
 
-OpcW_Idioma:	dc.l	OpcT_V_En, OpcT_V_Pt
+OpcW_Idioma:	dc.l	OpcT_V_En, OpcT_V_Pt, OpcT_V_Es
 OpcW_Controle:	dc.l	OpcT_V_Xb, OpcT_V_3b, OpcT_V_6b
 OpcW_Andar:	dc.l	OpcT_V_Orig, OpcT_V_Rapido
 OpcW_NaoSim:	dc.l	OpcT_V_Nao, OpcT_V_Sim
@@ -1706,10 +1742,10 @@ OpcL_Nomes:
 	dc.l	OpcT_Nome6, OpcT_Nome7, OpcT_Nome8, OpcT_Nome9, OpcT_Nome10
 OpcL_Mundos:
 	dc.l	OpcT_Mundo0, OpcT_Mundo1, OpcT_Mundo2, OpcT_Mundo3, OpcT_Mundo4, OpcT_Mundo5
-OpcL_Lugares:				; os 54 pares seguem juntos em opc_textos.asm, 8 bytes cada
+OpcL_Lugares:				; os 54 seguem juntos em opc_textos.asm, 12 bytes cada
 OpcLu_N	:= 0
 	rept	54
-	dc.l	OpcT_Lugar0+8*OpcLu_N
+	dc.l	OpcT_Lugar0+12*OpcLu_N
 OpcLu_N	:= OpcLu_N+1
 	endm
 
@@ -1725,6 +1761,7 @@ OpcD_Fonte:	binclude	"plus/opc_fonte.bin"
 OpcD_Plus:	binclude	"plus/opc_plus.bin"
 OpcD_Eua:	binclude	"plus/opc_eua.bin"
 OpcD_Brasil:	binclude	"plus/opc_brasil.bin"
+OpcD_Mexico:	binclude	"plus/opc_mexico.bin"
 OpcD_Vazada:	binclude	"plus/opc_fonte_vazada.bin"
 OpcD_Fim:
 	if (OpcD_Fonte>>17)<>((OpcD_Fim-1)>>17)

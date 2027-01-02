@@ -197,13 +197,8 @@ PlusC_Compoe:
 	moveq	#1, d4
 	jmp	(VWFField_LoadWindowTiles).l
 
-PlusC_Par:				; a0 = par inglês, português -> o texto do idioma
-	tst.b	(Opc_Idioma).l
-	beq.s	.ingles
-	addq.l	#4, a0
-.ingles:
-	movea.l	(a0), a0
-	rts
+PlusC_Par:				; a0 = inglês, português, espanhol -> o texto do idioma
+	jmp	(Opc_Par).l
 
 ; d7 = personagem, d6 = item -> d0 = mudança do ataque, d1 = mudança da defesa ao equipar, como a tela Equipar do jogo faz:
 ; arma de uma mão e escudo entram na mão que der o melhor resultado, arma de duas mãos esvazia as duas.
@@ -422,15 +417,16 @@ CmT_Valores:				; base, bônus do item, segundo bônus, valor novo
 CmT_Sobe:	dc.b	$7E, $FF, $7F, $FF
 
 	include	"general/tables/wincharset.asm"
-CmT_NaoUsa:	dc.l	.en, .pt
+CmT_NaoUsa:	dc.l	.en, .pt, .es
 .en:	dc.b	"cannot", $FF
 .pt:	dc.b	"n", $5C, "o usa", $FF
+.es:	dc.b	"no usa", $FF
 	even
-CmT_Ataque:	dc.l	.en, .pt
+CmT_Ataque:	dc.l	.en, .pt, .pt
 .en:	dc.b	"Atk ", $FF
 .pt:	dc.b	"Atq ", $FF
 	even
-CmT_Defesa:	dc.l	.en, .en
+CmT_Defesa:	dc.l	.en, .en, .en
 .en:	dc.b	"Def ", $FF
 	charset
 	even

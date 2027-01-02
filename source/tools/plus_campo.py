@@ -7,6 +7,7 @@ Letras da fonte das telas do Plus (tools/plus_opcoes.py). Diário: a ordem dos p
 """
 from pathlib import Path
 from plus_opcoes import cod, COD
+import espanhol_mod as ES
 SAI = Path(__file__).resolve().parent.parent / "ps4disasm/plus"
 
 # (marcas ligadas, marcas desligadas, onde EN, onde PT, o que fazer EN, o que fazer PT), do começo ao fim da história
@@ -235,31 +236,32 @@ L = ["; Gerado por tools/plus_campo.py: não editar à mão.", *[f"CpG_{n} = {CO
 corpo = []
 
 
-def par(nome, en, pt, maxl=39, maxn=4, salta=False):
-    for s in (en, pt):
+def par(nome, en, pt, es, maxl=39, maxn=4, salta=False):
+    for s in (en, pt, es):
         assert len(s.split("\n")) <= maxn, (nome, s)
         for l in s.split("\n"):
             assert len(l) <= maxl, (nome, l, len(l))
-    L.append(f"CpT_{nome}:\tdc.l\tCpTe_{nome}, CpT{'e' if en == pt else 'p'}_{nome}")
-    for p, s in (("e", en),) + (() if en == pt else (("p", pt),)):
+    L.append(f"CpT_{nome}:\tdc.l\tCpTe_{nome}, CpT{'e' if en == pt else 'p'}_{nome}, CpT{'e' if es == en else 'p' if es == pt else 's'}_{nome}")
+    for p, s in (("e", en),) + (() if en == pt else (("p", pt),)) + (() if es in (en, pt) else (("s", es),)):
         b = cod(s.replace("\n", "\n\n") if salta else s)
         corpo.append(f"CpT{p}_{nome}:")
         for i in range(0, len(b), 24):
             corpo.append("\tdc.b\t" + ", ".join(f"${x:02X}" for x in b[i:i + 24]))
 
 
+assert len(ES.PASSOS) == len(PASSOS) and len(ES.GUILDA) == len(GUILDA) and len(ES.COMBOS) == len(NOMES_CB) and not set(ES.CAMPO) - set(T)
 for k, (en, pt) in T.items():
-    par(k, en, pt)
+    par(k, en, pt, ES.CAMPO.get(k, en))
 for i, (en, pt) in enumerate(NOMES_CB):
-    par(f"Cb{i}", en, pt, 16)
+    par(f"Cb{i}", en, pt, ES.COMBOS[i], 16)
 ch = {k: f"Gr{i}" for i, k in enumerate(GRUPOS)}
 for k, (en, pt) in GRUPOS.items():
-    par(ch[k], en, pt, 26)
+    par(ch[k], en, pt, ES.GRUPOS.get(en, en), 26)
 for i, p in enumerate(PASSOS):
-    par(f"On{i}", p[2], p[3])
-    par(f"Pa{i}", p[4], p[5], 39, 4, True)
+    par(f"On{i}", p[2], p[3], ES.PASSOS[i][0])
+    par(f"Pa{i}", p[4], p[5], ES.PASSOS[i][1], 39, 4, True)
 for i, g in enumerate(GUILDA):
-    par(f"Gu{i}", g[3], g[4])
+    par(f"Gu{i}", g[3], g[4], ES.GUILDA[i])
 nf = lambda n: f"EventFlag_{n}"
 L += ["", "; diário: do passo mais novo ao mais velho; vale o primeiro que serve. ligada, ligada, desligada, 0 ($FF = tanto faz), onde, texto",
       f"CpD_Passos_N = {len(PASSOS)}", "CpD_Passos:"]

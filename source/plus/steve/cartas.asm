@@ -216,9 +216,12 @@ St_Cartas:
 	beq.s	.f2
 	addq.w	#2, d0
 .f2:
-	tst.b	(Opc_Idioma).l
-	beq.s	.f3
+	cmpi.b	#1, (Opc_Idioma).l
+	bcs.s	.f3
 	addq.w	#4, d0
+	cmpi.b	#2, (Opc_Idioma).l
+	bne.s	.f3
+	addi.w	#$20-4, d0
 .f3:
 	moveq	#$11, d1			; veneno e selo revezam com a ação
 	and.b	status(a4), d1
@@ -458,15 +461,13 @@ St_Cartas:
 	beq.s	.estado
 	btst	#6, (St_Tempo+3).l		; veneno e selo deixam agir: revezam com a ação
 	beq.s	.mostra
-	cmpi.b	#24, d2
+	cmpi.b	#36, d2
 	bcc.s	.semestado
 .mostra:
-	tst.b	(Opc_Idioma).l
-	beq.s	.ing
-	addq.w	#4, d2
-.ing:
-	lea	(Ct_EstadoTxt).l, a2
-	movea.l	(a2,d2.w), a2
+	lea	(Ct_EstadoTxt).l, a0
+	adda.w	d2, a0
+	jsr	(Opc_Par).l
+	movea.l	a0, a2
 	move.l	#Ct_PalOuro, d5
 	moveq	#1, d0
 	rts
@@ -521,10 +522,10 @@ St_Cartas:
 	rts
 
 Ct_Estados:	; bits de status, deslocamento em Ct_EstadoTxt; a ordem é a do jogo (morto, paralisado, dormindo, técnicas seladas, veneno)
-	dc.b	$44, 0, $02, 8, $28, 16, $10, 32, $01, 24, 0
+	dc.b	$44, 0, $02, 12, $28, 24, $10, 48, $01, 36, 0
 	even
 Ct_EstadoTxt:
-	dc.l	Ct_E1, Ct_P1, Ct_E2, Ct_P2, Ct_E3, Ct_P3, Ct_E4, Ct_P4, Ct_E5, Ct_P5
+	dc.l	Ct_E1, Ct_P1, Ct_S1, Ct_E2, Ct_P2, Ct_S2, Ct_E3, Ct_P3, Ct_S3, Ct_E4, Ct_P4, Ct_P4, Ct_E5, Ct_P5, Ct_S5
 _ct macro texto
 	irpc	L, texto
 	if ("L">="A")&&("L"<="Z")
@@ -545,6 +546,10 @@ Ct_E4:	_ct	"Poison"
 Ct_P4:	_ct	"Veneno"
 Ct_E5:	_ct	"Sealed"
 Ct_P5:	_ct	"Selado"
+Ct_S1:	_ct	"Caido"
+Ct_S2:	_ct	"Inmovil"
+Ct_S3:	_ct	"Duerme"
+Ct_S5:	_ct	"Sellado"
 	even
 StC_Letra:	St_C $03,0,0,255
 	dc.l	Ct_ArteFonte

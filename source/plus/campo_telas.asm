@@ -978,7 +978,7 @@ PlusC_CuDesIt:
 	jsr	(Opc_Numero).l
 	addq.w	#1, d6
 .prox:
-	addq.l	#8, a3
+	lea	12(a3), a3
 	dbf	d7, .item
 	rts
 

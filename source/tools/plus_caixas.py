@@ -28,8 +28,8 @@ num = [glifo(str(i), FN, NW, NH, 26) for i in range(10)]; lnum = max(w for _, w 
 COD = {0: " "}; COD.update({1 + i: chr(65 + i) for i in range(26)}); COD.update({27 + i: str(i) for i in range(10)}); COD.update({37 + i: str(i) for i in range(10)})
 COD.update({57 + i: chr(65 + i) for i in range(26)})
 COD.update({0x31: "-", 0x32: "!", 0x33: "?", 0x34: ":", 0x35: "°", 0x53: ".", 0x54: "'", 0x55: ",", 0x57: "Ü", 0x7B: "(", 0x7C: ")", 0x7D: "+", 126: "/"})
-COD.update({0x58: "Á", 0x59: "À", 0x5B: "Â", 0x5C: "Ã", 0x5D: "É", 0x5E: "Ê", 0x5F: "Í", 0x60: "Ó", 0x61: "Ô", 0x62: "Õ", 0x63: "Ú", 0x64: "Ç", 0x65: "Á", 0x69: "À", 0x6A: "Â", 0x6B: "Ã",
-            0x6C: "É", 0x6D: "Ê", 0x6E: "Í", 0x6F: "Ó", 0x70: "Ô", 0x73: "Õ", 0x74: "Ú", 0x75: "Ç"})
+COD.update({0x58: "Á", 0x59: "À", 0x5B: "Â", 0x5C: "Ã", 0x5D: "É", 0x5E: "Ê", 0x5F: "Í", 0x60: "Ó", 0x61: "Ô", 0x62: "Õ", 0x63: "Ú", 0x64: "Ç", 0x65: "Á", 0x69: "À", 0x6A: "Ñ", 0x6B: "Ã",
+            0x6C: "É", 0x6D: "Ñ", 0x6E: "Í", 0x6F: "Ó", 0x70: "¿", 0x73: "¡", 0x74: "Ú", 0x75: "Ç"})
 TW, TH = 18, 18; FT = ImageFont.truetype("C:/Windows/Fonts/PERTIBD.TTF", 15 * K)
 nome = [glifo(COD.get(c, ""), FT, TW, TH, 15) for c in range(128)]; lnome = [w + 1 if w else 0 for _, w in nome]; lnome[0] = 5
 # ---- faixa do nome: corpo escuro que some nas pontas (16 px de altura, esticado na vertical para abrir) e o filete dourado de 1 px

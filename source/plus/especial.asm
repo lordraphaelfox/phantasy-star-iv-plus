@@ -6,16 +6,14 @@ Esp_Pag		= $806B56		; word: pagina das tecnicas para a volta
 
 ; no lugar dos dois lea de Win_MenuOptions -> a0 = texto das opcoes
 Esp_MenuTexto:
-	lea	Esp_TxEN(pc), a0
-	tst.b	(Opc_Idioma).l
-	beq.s	.so
-	lea	Esp_TxPT(pc), a0
-.so:
+	lea	Esp_Tx(pc), a0
 	tst.b	(Current_Party_Slot_2).w
-	bpl.s	.fim
-	lea	Esp_TxEN1-Esp_TxEN(a0), a0
-.fim:
-	rts
+	bpl.s	.pega
+	lea	Esp_Tx1(pc), a0
+.pega:
+	jmp	(Opc_Par).l
+Esp_Tx:		dc.l	Esp_TxEN, Esp_TxPT, Esp_TxES
+Esp_Tx1:	dc.l	Esp_TxEN1, Esp_TxPT1, Esp_TxES1
 ; letras da fonte das janelas: maiuscula = 1.., minuscula = $39..
 Esp_TxEN:	dc.b	$67, $00, $09, $4C, $3D, $45, $FB, $FB, $67, $00, $13, $48, $3D, $3B, $41, $39, $44, $FB, $FB
 		dc.b	$67, $00, $05, $49, $4D, $41, $48, $FB, $FB, $67, $00, $13, $4C, $39, $4C, $4D, $4B, $FB, $FB
@@ -30,10 +28,17 @@ Esp_TxPT1:	dc.b	$67, $00, $09, $4C, $3D, $45, $FB, $FB, $67, $00, $05, $4B, $48,
 		dc.b	$FB, $67, $00, $05, $49, $4D, $41, $48, $39, $4A, $FB, $FB, $67, $00, $13, $4C, $39, $4C, $4D
 		dc.b	$4B, $FB, $FB, $67, $00, $10, $3D, $46, $4B, $39, $4A, $FB, $FB, $67, $00, $0D, $39, $3B, $4A, $47
 		dc.b	$FE
+Esp_TxES:
+		dc.b	$67, $00, $0F, $3A, $42, $3D, $4C, $47, $FB, $FB, $67, $00, $05, $4B, $48, $3D, $3B, $41, $39
+		dc.b	$44, $FB, $FB, $67, $00, $05, $49, $4D, $41, $48, $39, $4A, $FB, $FB, $67, $00, $05, $4B, $4C
+		dc.b	$39, $3C, $47, $FB, $FB, $67, $00, $08, $39, $3A, $44, $39, $4A, $FB, $FB, $67, $00, $0D, $39
+		dc.b	$3B, $4A, $47, $FE
+Esp_TxES1:
+		dc.b	$67, $00, $0F, $3A, $42, $3D, $4C, $47, $FB, $FB, $67, $00, $05, $4B, $48, $3D, $3B, $41, $39
+		dc.b	$44, $FB, $FB, $67, $00, $05, $49, $4D, $41, $48, $39, $4A, $FB, $FB, $67, $00, $05, $4B, $4C
+		dc.b	$39, $3C, $47, $FB, $FB, $67, $00, $10, $3D, $46, $4B, $39, $4A, $FB, $FB, $67, $00, $0D, $39
+		dc.b	$3B, $4A, $47, $FE
 	even
-	if (Esp_TxEN1-Esp_TxEN)<>(Esp_TxPT1-Esp_TxPT)
-	error "Esp_Tx: os pares tem de ter o mesmo tamanho"
-	endif
 
 ; d0 = janela da lista de habilidades (com a lista ja carregada)
 Esp_JanHab:

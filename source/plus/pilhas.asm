@@ -337,18 +337,18 @@ It_BauPode:
 	move.w	#$C000, d2
 	move.w	#0, d3
 	moveq	#1, d4
-	lea	(It_TxEN).l, a0
-	tst.b	(Opc_Idioma).l
-	beq.s	.en
-	lea	(It_TxPT).l, a0
-.en:	jsr	(LoadWindowTiles).l
+	lea	(It_Tx).l, a0
+	jsr	(Opc_Par).l
+	jsr	(LoadWindowTiles).l
 	jmp	(loc_66E48).l		; espera o botao, fecha e volta ao mapa
 .ok:	rts
 	include	"general/tables/wincharset.asm"
 It_TxEN:	dc.b	"Limit: 20 per item.", $FE
 It_TxPT:	dc.b	"Limite: 20 por item", $FE
+It_TxES:	dc.b	"L", $5F, "mite: 20 por objeto", $FE
 	charset
 	even
+It_Tx:	dc.l	It_TxEN, It_TxPT, It_TxES
 
 ; No lugar da contagem de casas: o jogo segue com bcs (cabe). Cabe se ja ha uma pilha dele ou se ha casa livre.
 It_BauCabe:

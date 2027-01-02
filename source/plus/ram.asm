@@ -11,7 +11,7 @@ PlusRes_RAM    = Plus_RAM+$2C0		; $40: reserva
 Plus_RAM_Fim   = Plus_RAM+$300
 
 ; Opções (cópia de trabalho; a gravada fica na SRAM). Dona: frente "opcoes". Todos leem, só ela escreve.
-Opc_Idioma     = PlusOpc_RAM+0		; byte: 0 = English, 1 = Português
+Opc_Idioma     = PlusOpc_RAM+0		; byte: 0 = English, 1 = Português, 2 = Español
 Opc_Controle   = PlusOpc_RAM+1		; byte: 0 = Xbox (6 botões com os nomes dele), 1 = MD3, 2 = MD6. Era 0 = 6 botões: save antigo vira Xbox
 Opc_XP         = PlusOpc_RAM+2		; byte: deslocamento, 0 = 1x, 1 = 2x, 2 = 4x
 Opc_Dinheiro   = PlusOpc_RAM+3		; byte: idem
